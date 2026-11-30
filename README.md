@@ -297,4 +297,4 @@ Agarwalla, S. K., Jacob, J., & Varma, J. R. (2013). *Four factor model in Indian
 **Aryan Choudhari**\
 M.S. in Financial Engineering candidate, NYU Tandon School of Engineering\
 B.Tech. in Computer Science and Engineering, IIIT Guwahati\
-[ac13256@nyu.edu](mailto:ac13256@nyu.edu)
+[aryanchoudhari09@gmail.com](mailto:aryanchoudhari09@gmail.com)
