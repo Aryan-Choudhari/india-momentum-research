@@ -1,0 +1,17 @@
+{
+  "recorded_utc": "2026-11-30T18:15:48+00:00",
+  "source_commit": "0b3db035f01f83e4f658c21196a47a3f08310c2e",
+  "strategy_bundle_sha256": "d5c0b08e2e63dfb458d9a6875d6ba04931e51f5baacfb8ede150c60baa14787d",
+  "bundle_paths": [
+    ".github/workflows/daily-multifactor-list.yml",
+    "requirements.txt",
+    "INDIA/FINAL/live_cap_first_multifactor.py",
+    "INDIA/FINAL/manage_folios.py",
+    "INDIA/FINAL/paper_folio.py",
+    "INDIA/FINAL/refresh_market_caps.py"
+  ],
+  "bundle_hash_format": "SHA-256 over each UTF-8 path, a NUL byte, and the raw SHA-256 digest of its Git blob contents, in the listed order.",
+  "observed_run": "2026-11-30, GitHub Actions run 46405262827",
+  "scope": "Identifies code, workflow defaults and dependency declarations. Market data and portfolio state advance over time. External GitHub variables, resolved dependencies and provider data are outside this digest.",
+  "prospective_protocol": "Use this recorded version from the next session onward. Mark any later logic or parameter change as a new version. The November 26\u201330 sessions are pilot observations."
+}
