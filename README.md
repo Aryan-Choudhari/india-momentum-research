@@ -9,13 +9,13 @@ I interned with the same firm twice: first for three months in my second year, t
 ### Key findings
 
 - In the matched January 2023–May 2026 diagnostic, dated eligibility reduced cumulative return from **+219% to +28%**.
-- The fixed starting configuration earned **+559%** and beat every retuning cadence on cumulative return. Annual retuning had a shallower drawdown.
+- In a retrospective comparison, the fixed starting configuration earned **+559%** and beat every retuning cadence on cumulative return. Annual retuning had a shallower drawdown.
 - The modeled return crossed below Nifty 500 near **83 bps per side** for daily rebalancing and **105 bps** for monthly.
 - The p90 screen had the lowest size loading, and its four-factor intercept was statistically indistinguishable from zero.
 
 ## How to read the results
 
-The internship figures describe what the early experiments reported, including the constituent-selection problem. The independent comparisons are historical simulations. Their periods, universes, and execution assumptions differ across studies, so I compare figures within each study. Point-in-time turnover and reconstructed membership improve the inputs, but incomplete historical coverage and retrospective market-cap estimates still limit what the backtests can establish. The live deployment described in the handoff section refers to the firm’s internship strategy. The forward paper record refers to my later, independently developed strategy.
+The internship figures describe what the early experiments reported, including the constituent-selection problem. The independent comparisons are historical simulations. Their periods, universes, and execution assumptions differ across studies, so I compare figures within each study. Point-in-time turnover and reconstructed membership improve the inputs, but incomplete historical coverage and retrospective market-cap estimates still limit what the backtests can establish. The live deployment described in the handoff section refers to the firm’s internship strategy. The forward paper record refers to my later, independently developed strategy. I annualize CAGR as (ending NAV / starting NAV) raised to the power 252 divided by the number of trading sessions, minus one. This convention can give a slightly higher figure than calendar-year annualization when the sample averages fewer than 252 sessions per year.
 
 ## Part I — Internship strategy
 
@@ -75,7 +75,7 @@ I used historical price and volume to estimate average daily traded value. A sin
 
 The API did not provide a historical market-cap series. I used current market cap, share price, and free-float information as reference points, then approximated historical changes in share count and free float where the available data allowed. This produced a size proxy for grouping stocks. Using a later share count or free-float snapshot to classify an earlier observation introduces look-ahead bias. Aligning prices for corporate actions does not reconstruct historical shares outstanding or free float.
 
-The screen helped filter out thinly traded candidates while keeping the search open across company sizes. High turnover relative to other small companies still did not guarantee enough traded value for the firm’s order size. I treated the ranking as a way to improve candidate selection, with historical membership and execution capacity still subject to the limits of the data.
+The firm later grouped clients by risk profile to better match their different tolerances. The screen helped filter out thinly traded candidates while keeping the search open across company sizes. High turnover relative to other small companies still did not guarantee enough traded value for the firm’s order size. I treated the ranking as a way to improve candidate selection, with historical membership and execution capacity still subject to the limits of the data.
 
 This work separated two questions I had initially treated as one. A relative turnover rank asks whether a stock trades more actively than comparable companies. An absolute turnover floor or a participation limit asks whether the portfolio can actually trade the size it wants. A small stock can pass the first test and fail the second. A market-cap estimate helped me compare peers but could not substitute for evidence about trading activity or the likely impact of an order.
 
@@ -153,11 +153,11 @@ Size exposure was materially higher in p30 and p70 than p90. Momentum loadings w
 
 ### 11. Assessing whether a position was practical to trade
 
-The firm’s concern was whether it could build and unwind a meaningful position without moving the market. That made order size part of the research. A stock’s turnover ranking helped me assess whether it belonged in the candidate universe. To assess execution, I also needed to consider the proposed order relative to the stock’s traded value, on both entry and exit. Historical turnover can help flag trades that are too large, but it cannot tell me how much I could have executed at a given price.
+For my independent research, I wanted to know how well the same strategy could build and unwind positions as the account grew. That made order size part of the evaluation. A stock’s turnover ranking helped me assess whether it belonged in the candidate universe. To assess execution, I also needed to consider the proposed order relative to the stock’s traded value, on both entry and exit. Historical turnover can help flag trades that are too large, but it cannot tell me how much I could have executed at a given price.
 
 ### 12. Balancing returns and drawdowns
 
-I chose to balance returns with drawdown depth. When momentum unwinds, former laggards can rebound sharply, particularly after a broad correction, while the portfolio may take time to recover. Daniel and Moskowitz document how such rebounds can hurt long-short momentum. That provides context for the reversal risk I watched in a long-only portfolio. I tracked time underwater separately. A drawdown of 50% can look tolerable when a finished backtest shows the eventual recovery. Living through that loss without knowing when it will recover is a different decision. There was no universal cutoff for that trade-off. The firm later grouped clients by risk profile to better match their different tolerances.
+I chose to balance returns with drawdown depth. When momentum unwinds, former laggards can rebound sharply, particularly after a broad correction, while the portfolio may take time to recover. Daniel and Moskowitz document how such rebounds can hurt long-short momentum. That provides context for the reversal risk I watched in a long-only portfolio. I tracked time underwater separately. A drawdown of 50% can look tolerable when a finished backtest shows the eventual recovery. Living through that loss without knowing when it will recover is a different decision. I evaluated that trade-off against the size and duration of losses I would be willing to sit through.
 
 One independent comparison made the trade-off concrete. Under the same listed liquidity and execution constraints, the daily version returned **27.80% CAGR** with a **−30.14%** maximum drawdown. The monthly counterpart returned **26.03% CAGR** with a **−23.22%** drawdown. The slower schedule gave up some modeled return and reduced the depth of the worst loss. I used comparisons like this to judge whether extra return was worth the additional risk.
 
@@ -219,6 +219,8 @@ I extended the common starting configuration through the same April 1, 2016–Oc
 | Fixed starting configuration | +559.30% | −41.02% | 0.78 |
 | Nifty 500 price index | +239.36% | −38.30% | 0.59 |
 
+*Return and drawdown run through October 30, 2026. Excess Sharpe uses the paired T-bill window ending December 31, 2025.*
+
 The benchmark’s lower October figure comes from a decline in the archived price series. The Nifty 500 closed at **23,446.30** on February 3 and **21,895.90** on October 30, a **6.61%** decline. Measured from the same pre-window base, the cumulative gain fell from **+263.39%** to **+239.36%**.
 
 Annual retuning beat the benchmark on cumulative return by a narrow margin and had a shallower drawdown than the fixed account. The fixed account had the highest return and Sharpe of these comparisons. That changed my interpretation of the original cadence ranking. It shows that more adaptation did not pay for itself in this sample under the modeled rules.
@@ -233,7 +235,7 @@ Bailey and López de Prado’s [Deflated Sharpe Ratio](https://doi.org/10.2139/s
 
 ### 16. Forward paper trading
 
-I added paper trading after the internship to build a dated record of how the independent strategy behaves as new sessions arrive. The workflow saves each signal, simulates fills at next-session NSE VWAP with modeled slippage, and reports holdings, cash, and portfolio value. When the basket is unchanged, share quantities stay fixed. A change in membership allows the remaining positions to be resized toward equal weights.
+I added paper trading after the internship to build a dated record of how the independent strategy behaves as new sessions arrive. The workflow saves each signal, simulates fills at next-session NSE VWAP with modeled slippage, and reports holdings, cash, and portfolio value. In revision `0b3db03`, the simulator compares the held symbols with the incoming target basket. If the sets match, share quantities stay fixed. If a symbol enters or exits, it attempts to move the entire basket, including retained names, to the signal’s equal-weight target quantities. Those quantities are set before execution. Sales fund purchases, and missing executable VWAP or limited cash can leave the portfolio short of target.
 
 The first recorded signal was **Nov 26, 2026**, with **one simulated fill session** on Nov 27 in the saved snapshot. The corrected ledger recorded **12 buys**. Starting from ₹100,000, the end-of-session NAV was **₹99,627.41** (−0.37%). The modeled buy fills cost **₹99.04 more than raw VWAP** across the actual paper quantities. That is **10 bps of traded notional**, as designed. A matched replay of the same quantities at the NSE opening prices plus the historical engine’s 20 bps cost would have cost **₹98,264.53**, versus **₹99,136.90** at paper VWAP plus 10 bps. On that session, the paper fills cost about **₹872 more**. Holding quantities fixed isolates those execution assumptions for the pilot. This is one session, and it does not measure realized slippage or capacity.
 

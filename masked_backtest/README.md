@@ -4,14 +4,23 @@ This is a reproducible demonstration of the research workflow in the [India mome
 
 ## Run
 
-From the `Process` directory, using Python 3.10 or later:
+From the repository root, using Python 3.10 or later:
 
 ```bash
 python masked_backtest/backtest.py --output demo_output
-python masked_backtest/backtest.py --cost-bps 30 --output demo_output_30bps
 ```
 
 The program uses only the Python standard library. The default seed is `2026` and the default all-in cost is 15 bps per side. Change the seed with `--seed` to see how the comparison changes under a different synthetic price path.
+
+The default command prints:
+
+```text
+dated_momentum       cumulative +714.79%  CAGR +42.93%  max drawdown  -11.95%
+final_snapshot       cumulative +695.91%  CAGR +42.36%  max drawdown  -11.95%
+dated_equal_weight   cumulative +138.91%  CAGR +15.99%  max drawdown  -14.45%
+```
+
+It also writes `demo_output/summary.json` and `demo_output/daily.csv`. In the JSON, `rebalance_days_with_ineligible_targets` is 36 for the final-snapshot portfolio and zero for both dated portfolios. That is the direct check for look-ahead in this synthetic example. To try 30 bps per side, rerun with `--cost-bps 30 --output demo_output_30bps`.
 
 ## What it compares
 
