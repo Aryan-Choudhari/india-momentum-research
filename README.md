@@ -291,3 +291,9 @@ Bailey, D. H., & López de Prado, M. (2014). *The Deflated Sharpe Ratio: Correct
 Lo, A. W. (2002). *The Statistics of Sharpe Ratios*. Financial Analysts Journal, 58(4), 36–52. [DOI](https://doi.org/10.2469/faj.v58.n4.2453).
 
 Agarwalla, S. K., Jacob, J., & Varma, J. R. (2013). *Four factor model in Indian equities market*. IIM Ahmedabad Working Paper No. 2013-09-05. [Working paper](https://faculty.iima.ac.in/iffm/Indian-Fama-French-Momentum/four-factors-India-90s-onwards-IIM-WP-Version.pdf).
+
+## Author and contact
+
+**Aryan Choudhari** is the author of this case study and the developer of the independent Indian equity momentum research and paper trading system described in Part II. His internship work focused on quantitative strategy development for Indian equities.
+
+For questions about the research or the runnable demo, see [Aryan’s GitHub profile](https://github.com/Aryan-Choudhari).
