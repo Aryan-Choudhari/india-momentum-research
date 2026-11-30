@@ -4,7 +4,7 @@
 
 In my independent research, using current Nifty Total Market constituents throughout the January 2023 to May 2026 comparison produced **+218.94%**. With the same refreshed price inputs and strategy schedule, reconstructed historical eligibility produced **+28.22%**, below the **+47.07%** Nifty 500 price benchmark. That reversal changed how I built and evaluated the strategy.
 
-I interned with the same firm twice: first for three months in my second year, then for nearly five months during my final semester, from January to May 2026. Developing a trading strategy was one of my responsibilities across that internship experience. I explored whether a long-only momentum portfolio could identify outperformers in Indian equities while accounting for liquidity, turnover, and drawdown. The biggest change in my approach came when I realized that the earliest results depended on which stocks I allowed the backtest to see. That shifted my focus from refining the signal to fixing the universe and understanding what each experiment could actually tell me. I completed and delivered a strategy to the firm. After the internship, I independently developed the substantially different strategy and paper trading system discussed in the second half of this report.
+I interned with the same firm twice during my undergraduation: first for three months in my second year, then for nearly five months during my final semester, from January to May 2026. Developing a trading strategy was one of my responsibilities across that internship experience. I explored whether a long-only momentum portfolio could identify outperformers in Indian equities while accounting for liquidity, turnover, and drawdown. The biggest change in my approach came when I realized that the earliest results depended on which stocks I allowed the backtest to see. That shifted my focus from refining the signal to fixing the universe and understanding what each experiment could actually tell me. I completed and delivered a strategy to the firm. After the internship, I independently developed the substantially different strategy and paper trading system discussed in the second half of this report.
 
 ### Key findings
 
@@ -83,6 +83,8 @@ This work separated two questions I had initially treated as one. A relative tur
 
 I handed over a complete codebase that generated trading signals at each rebalance. The internship strategy went live when I left, with nearly 10% of the firm’s total assets under management allocated to it. The firm commended my work and offered me a full-time role, which I declined to pursue a master’s degree.
 
+Contractual obligations limit the performance and implementation details I can disclose about the strategy delivered to the firm. Part II covers work I developed independently after the internship and goes into greater quantitative detail on the experiments, methodology, and results.
+
 ## Part II — Independent India research
 
 Once the internship ended, I continued researching Indian equity momentum independently. The current strategy is my own intellectual property. It builds on what I learned during the internship, but it generates signals differently and is substantially different from the version I delivered. The comparisons below come from my independent research.
@@ -138,6 +140,8 @@ In a matched historical comparison, I kept the ranking and portfolio settings fi
 Eligible counts are medians across the study dates, before the strategy’s additional filters. Gross annual turnover adds buys and sells, divides by mean daily NAV, and scales to 252 sessions. It is distinct from a stock’s daily traded value. With this level of portfolio turnover, a fixed per-side allowance may understate the cost of smaller or harder-to-trade names.
 
 These are historical comparisons from April 2016 to February 2026. The 90th-percentile screen reduced the worst drawdown compared with the 30th-percentile screen, but it also produced less return and a longer recovery. The 70th-percentile run had a deeper drawdown than either. One historical path cannot distinguish a persistent effect from sample noise. I resampled the matched paths in 20-session blocks. The 95% interval for the p70 drawdown minus the p30 drawdown was **[−18.25, +11.37] percentage points**. Against p90 it was **[−21.24, +11.25] points**. Both intervals cross zero, so I would not treat the ordering as stable. The liquidity sweep uses a split- and bonus-adjusted archive with no dividend cash credit, against a price index. The archive incompletely covers former listings. Prior-session turnover makes the liquidity rule dated, but it cannot restore securities missing from the archive. A liquidity screen can make a candidate set more practical for execution while changing what kind of momentum the portfolio captures. This sweep tested market-wide percentiles. It does not measure the effect of ranking turnover within size groups.
+
+Chui et al. (2023) found stronger and more persistent momentum in the most liquid group of their BSE sample. That makes liquidity worth testing as a characteristic of the signal as well as a condition for execution. Their turnover-ratio measure, exchange, and portfolio construction differ from mine, so their finding does not establish which percentile should work here. [Published study](https://doi.org/10.1016/j.pacfin.2023.102193)
 
 ### 10. How much of the return came from size exposure?
 
@@ -233,7 +237,24 @@ For adaptive tuning, I used walk-forward selection so each decision relied on re
 
 Bailey and López de Prado’s [Deflated Sharpe Ratio](https://doi.org/10.2139/ssrn.2460551) addresses the inflation of a selected Sharpe ratio after many trials and accounts for non-normal returns. A defensible calculation would require a comparable set of trial return series, estimates of return skewness and kurtosis, and a justified treatment of dependence among trials. I have not reported a DSR. My next test would log each trial, predefine what will be selected and how, and freeze the settings before examining a later evaluation period.
 
-### 16. Forward paper trading
+### 16. Strategy selected for paper trading
+
+I selected a long-only NSE equity momentum strategy for the forward paper portfolio. It first screens stocks for size and liquidity, then ranks eligible names on persistent price strength. A market breadth check governs when the portfolio takes exposure. A separate entry check can pass over a high-ranking stock that has recently weakened. Existing positions are evaluated under their own retention and exit rules, including a stop based on the closing price.
+
+The strategy reviews the portfolio after each trading session. If the target basket is unchanged, existing share quantities stay fixed and weights drift with prices. When a stock enters or exits, the simulator attempts to rebalance the entire target basket toward equal weights. This lets the strategy respond to a change in the names it wants to hold without trading every day merely to restore weights.
+
+The archived backtest for the selected signal configuration covers **April 1, 2016 to November 19, 2026**.
+
+| Historical comparison | CAGR | Maximum drawdown |
+|---|---:|---:|
+| Selected momentum configuration | 39.60% | −29.67% |
+| Nifty 500 price index | 13.45% | −38.30% |
+
+A recent working paper by Vijaykumar (2026) compares ten momentum definitions under the same portfolio construction in India and finds substantial variation in returns and downside behavior. That is a useful reason to compare explicit signal definitions under common assumptions. It does not validate the particular configuration I selected. [Working paper](https://doi.org/10.2139/ssrn.7394980)
+
+I selected the configuration after reviewing historical variants, so these results are subject to selection bias. The underlying archive has incomplete coverage of former listings, and the historical size screen uses a retrospective market-cap proxy. The archived backtest and the paper simulator also use different fill conventions. The backtest provides context for the configuration I chose. The forward record measures the implementation as new sessions arrive.
+
+### 17. Forward paper trading
 
 [View the automatically updated performance chart and daily history](https://github.com/Aryan-Choudhari/india-momentum-paper-performance). The chart compares paper NAV with the Nifty 500 price index, both rebased to 100 at the reconciled November 30 close. The weekday workflow publishes verified valuations after the 6:00 PM IST run. If data is delayed, the page shows the last verified date. The public history contains aggregate values and drawdowns.
 
@@ -246,14 +267,14 @@ The November 26 signal began a pilot. The execution code changed on November 29,
 
 The paper record gives me a way to review signals, simulated fills, and subsequent performance without choosing the evaluation period after seeing the outcome. One early reconciliation showed that an equity-series filter had omitted valid trades in three stocks. I corrected the filter after checking their exchange records. The published figures from this workflow will be labeled as paper results because the fills are simulated.
 
-### 17. Future work
+### 18. Future work
 
-I plan to expand the historical universe using dated NSE bhavcopies. Exchange files can recover securities that traded and later disappeared from the archive. A complete replay also requires linking ticker and series changes, applying corporate actions, and deciding how to value unresolved positions at suspension or delisting. I would first rerun the same liquidity profiles and date window with broader coverage before retuning the signal.
+I plan to expand the historical universe using dated NSE bhavcopies. Exchange files can recover securities that traded and later disappeared from the archive. A complete replay also requires linking ticker and series changes, applying corporate actions, and deciding how to value unresolved positions at suspension or delisting. I would first rerun the same liquidity profiles and date window with broader coverage before retuning the signal. Dabi and Dabi (2026) provide a starting point for ingestion with a workflow using legacy NSE and UDiFF bhavcopy files. Their liquidity-ranked universes are proxies. I would track historical trading eligibility and official index membership as separate fields so each comparison answers a clear question. [Working paper](https://doi.org/10.2139/ssrn.6850938)
 
 
 I want to test whether market regime detection can help decide when to keep momentum exposure, reduce it, or wait. I plan to start with observable inputs such as market breadth and volatility, compare them with a fixed momentum baseline, and test changes on later periods in chronological order. I’ll track how often the regime changes, how much the switches cost, and whether they improve drawdown and time underwater.
 
-I also want to explore mean reversion as a separate strategy and test whether it complements momentum during sharp reversals. I’ll first evaluate it on its own under the same liquidity and execution assumptions. Then I’ll compare a simple blend with a regime-based allocation to see whether either improves risk and return after costs. The forward paper record will give me another way to evaluate any rules I settle on.
+I also want to explore mean reversion as a separate strategy and test whether it complements momentum during sharp reversals. I’ll first evaluate it on its own under the same liquidity and execution assumptions. Then I’ll compare a simple blend with a regime-based allocation to see whether either improves risk and return after costs. The forward paper record will give me another way to evaluate any rules I settle on. Agarwal (2026) reports that a volatility-dependent difference between momentum and reversal in Nifty 50 stocks was statistically significant in 2010–2019 but did not replicate in 2020–2025. The paper also reports losses for its long–short reversal portfolio after modeled costs. Given that evidence, I would predefine the regime rule, use only lagged observations, and compare it with fixed momentum and a fixed blend on an untouched period. The working paper studies a large-cap, long–short design, so its results motivate the test rather than predict the outcome for my long-only portfolio. [Working paper](https://doi.org/10.2139/ssrn.7704338)
 
 The case study includes a [runnable masked backtest](masked_backtest/README.md) using synthetic prices, fictional membership histories, and a generic momentum rule. Its results illustrate the research workflow. The historical studies in this report use separate data and strategy implementations.
 
