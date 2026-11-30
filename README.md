@@ -294,6 +294,7 @@ Agarwalla, S. K., Jacob, J., & Varma, J. R. (2013). *Four factor model in Indian
 
 ## Author and contact
 
-**Aryan Choudhari** is the author of this case study and the developer of the independent Indian equity momentum research and paper trading system described in Part II. His internship work focused on quantitative strategy development for Indian equities.
-
-For questions about the research or the runnable demo, see [Aryan’s GitHub profile](https://github.com/Aryan-Choudhari).
+**Aryan Choudhari**\
+M.S. in Financial Engineering candidate, NYU Tandon School of Engineering\
+B.Tech. in Computer Science and Engineering, IIIT Guwahati\
+[ac13256@nyu.edu](mailto:ac13256@nyu.edu)
