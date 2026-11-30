@@ -250,7 +250,7 @@ I want to test whether market regime detection can help decide when to keep mome
 
 I also want to explore mean reversion as a separate strategy and test whether it complements momentum during sharp reversals. I’ll first evaluate it on its own under the same liquidity and execution assumptions. Then I’ll compare a simple blend with a regime-based allocation to see whether either improves risk and return after costs. The forward paper record will give me another way to evaluate any rules I settle on.
 
-The public case study will also include a masked backtest with generic rules and synthetic or redistributable data. The production settings, data, trade logs, and holdings remain private.
+The case study includes a [runnable masked backtest](masked_backtest/README.md) using synthetic prices, fictional membership histories, and a generic momentum rule. Its results illustrate the research workflow. The historical studies in this report use separate data and strategy implementations.
 
 ## Foundational reading
 
