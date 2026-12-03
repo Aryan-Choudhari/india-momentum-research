@@ -1,5 +1,54 @@
 # Developing an Indian equity momentum strategy
 
+**Aryan Choudhari** · MS Financial Engineering, NYU Tandon ·
+[Live paper-trading record](https://github.com/Aryan-Choudhari/india-momentum-paper-performance) ·
+[Runnable masked backtest](masked_backtest/README.md)
+
+## Results at a glance
+
+| Question | Result |
+|---|---|
+| Does survivorship bias matter? | Same prices and schedule, Jan 2023 to May 2026: **+218.94%** with current constituents vs **+28.22%** with reconstructed historical membership (Nifty 500: +47.07%). Paired bootstrap gap: 190.72 points, 95% interval [58.62, 563.53]. |
+| Selected configuration | **39.60% CAGR, -29.67% max drawdown** vs 13.45% and -38.30% for Nifty 500 (Apr 2016 to Nov 2026 backtest). [OWNER TO FILL: cost and fill assumptions for this run] Historical selection bias applies. The return and recovery comparison covered 18,144 configurations. No deflated Sharpe is reported. |
+| Alpha or size exposure? | Four-factor intercept 15.19% [2.12%, 28.25%] under the loosest liquidity screen, but -0.92% [-10.69%, 8.84%] under the strictest, where the size loading fell from 0.53 to 0.23. |
+| How much cost can it absorb? | Modeled return falls below Nifty 500 near 83 bps per side (daily rebalance) and 105 bps (monthly). |
+| Does retuning help? | No. The fixed starting configuration returned +559%; retuning cadences returned +27% to +248%. |
+| Forward test | The paper pilot began on 2026-11-26 with next-session VWAP fills. The published code fingerprint covers the prospective comparison after November 30. Too short to judge. |
+
+![Common-period equity for current constituents, reconstructed historical membership and Nifty 500](figures/nifty750-equity.png)
+
+**Main limitations:** incomplete coverage of delisted stocks, a retrospective market-cap proxy, a single historical
+path, and a configuration selected after inspecting the same history.
+
+## Table of contents
+
+- [Executive summary](#executive-summary)
+  - [Key findings](#key-findings)
+- [How to read the results](#how-to-read-the-results)
+- [Part I — Internship strategy](#part-i--internship-strategy)
+  - [1. The internship and starting hypothesis](#1-the-internship-and-starting-hypothesis)
+  - [2. The first challenge was building the dataset](#2-the-first-challenge-was-building-the-dataset)
+  - [3. What changed across the early experiments](#3-what-changed-across-the-early-experiments)
+  - [4. Why I moved toward explainable rules](#4-why-i-moved-toward-explainable-rules)
+  - [5. Broadening the NSE universe](#5-broadening-the-nse-universe)
+  - [6. Screening for liquidity within market-cap groups](#6-screening-for-liquidity-within-market-cap-groups)
+  - [7. Internship handoff](#7-internship-handoff)
+- [Part II — Independent India research](#part-ii--independent-india-research)
+  - [8. Checking what changed when I rebuilt the universe](#8-checking-what-changed-when-i-rebuilt-the-universe)
+  - [9. Turning liquidity into a dated eligibility rule](#9-turning-liquidity-into-a-dated-eligibility-rule)
+  - [10. How much of the return came from size exposure?](#10-how-much-of-the-return-came-from-size-exposure)
+  - [11. Assessing whether a position was practical to trade](#11-assessing-whether-a-position-was-practical-to-trade)
+  - [12. Balancing returns and drawdowns](#12-balancing-returns-and-drawdowns)
+  - [13. Cost and capacity stress](#13-cost-and-capacity-stress)
+  - [14. Distinguishing a shallower loss from a faster recovery](#14-distinguishing-a-shallower-loss-from-a-faster-recovery)
+  - [15. How I overfit the backtest](#15-how-i-overfit-the-backtest)
+    - [What I changed after recognizing it](#what-i-changed-after-recognizing-it)
+  - [16. Strategy selected for paper trading](#16-strategy-selected-for-paper-trading)
+  - [17. Forward paper trading](#17-forward-paper-trading)
+  - [18. Future work](#18-future-work)
+- [Foundational reading](#foundational-reading)
+- [Author and contact](#author-and-contact)
+
 ## Executive summary
 
 In my independent research, using current Nifty Total Market constituents throughout the January 2023 to May 2026 comparison produced **+218.94%**. With the same refreshed price inputs and strategy schedule, reconstructed historical eligibility produced **+28.22%**, below the **+47.07%** Nifty 500 price benchmark. That reversal changed how I built and evaluated the strategy.
@@ -16,6 +65,9 @@ I interned with the same firm twice during my undergraduation: first for three m
 ## How to read the results
 
 The internship figures describe what the early experiments reported, including the constituent-selection problem. The independent comparisons are historical simulations. Their periods, universes, and execution assumptions differ across studies, so I compare figures within each study. Point-in-time turnover and reconstructed membership improve the inputs, but incomplete historical coverage and retrospective market-cap estimates still limit what the backtests can establish. The live deployment described in the handoff section refers to the firm’s internship strategy. The forward paper record refers to my later, independently developed strategy. I annualize CAGR as (ending NAV / starting NAV) raised to the power 252 divided by the number of trading sessions, minus one. This convention can give a slightly higher figure than calendar-year annualization when the sample averages fewer than 252 sessions per year.
+
+<details>
+<summary>Part I: Internship strategy (click to expand)</summary>
 
 ## Part I — Internship strategy
 
@@ -84,6 +136,8 @@ This work separated two questions I had initially treated as one. A relative tur
 I handed over a complete codebase that generated trading signals at each rebalance. The internship strategy went live when I left, with nearly 10% of the firm’s total assets under management allocated to it. The firm commended my work and offered me a full-time role, which I declined to pursue a master’s degree.
 
 Contractual obligations limit the performance and implementation details I can disclose about the strategy delivered to the firm. Part II covers work I developed independently after the internship and goes into greater quantitative detail on the experiments, methodology, and results.
+
+</details>
 
 ## Part II — Independent India research
 
