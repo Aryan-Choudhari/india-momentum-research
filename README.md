@@ -348,9 +348,7 @@ The case study includes a [runnable masked backtest](masked_backtest/README.md) 
 
 ## Foundational reading
 
-Jegadeesh, N., & Titman, S. (1993). *Returns to Buying Winners and Selling Losers: Implications for Stock Market Efficiency*. The Journal of Finance, 48(1), 65–91. [Publisher and DOI](https://doi.org/10.1111/j.1540-6261.1993.tb04702.x).
-
-A [PDF copy](https://www.chesler.us/resources/academia/jegadeesh_returns.pdf) is available for reading. The local reference PDF is excluded from Git so the public version can cite the paper without redistributing the publisher PDF.
+Jegadeesh, N., & Titman, S. (1993). *Returns to Buying Winners and Selling Losers: Implications for Stock Market Efficiency*. The Journal of Finance, 48(1), 65–91. [Publisher and DOI](https://doi.org/10.1111/j.1540-6261.1993.tb04702.x). A [PDF copy](https://www.chesler.us/resources/academia/jegadeesh_returns.pdf) is available for reading.
 
 Daniel, K., & Moskowitz, T. J. (2016). *Momentum Crashes*. Journal of Financial Economics, 122(2), 221–247. [DOI](https://doi.org/10.1016/j.jfineco.2015.12.002).
 
