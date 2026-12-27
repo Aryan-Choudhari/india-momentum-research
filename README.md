@@ -9,7 +9,7 @@
 | Question | Result |
 |---|---|
 | Does survivorship bias matter? | Same prices and schedule, Jan 2023 to May 2026: **+218.94%** with current constituents vs **+28.22%** with reconstructed historical membership (Nifty 500: +47.07%). Paired bootstrap gap: 190.72 points, 95% interval [58.62, 563.53]. |
-| Selected configuration | **39.60% CAGR, -29.67% max drawdown** vs 13.45% and -38.30% for Nifty 500 (Apr 2016 to Nov 2026 backtest). [OWNER TO FILL: cost and fill assumptions for this run] Historical selection bias applies. The return and recovery comparison covered 18,144 configurations. No deflated Sharpe is reported. |
+| Selected configuration | **39.60% CAGR, -29.67% max drawdown** vs 13.45% and -38.30% for Nifty 500 (Apr 2016 to Nov 2026 backtest).  Historical selection bias applies (not like in original approach). The return and recovery comparison covered 18,144 configurations. |
 | Alpha or size exposure? | Four-factor intercept 15.19% [2.12%, 28.25%] under the loosest liquidity screen, but -0.92% [-10.69%, 8.84%] under the strictest, where the size loading fell from 0.53 to 0.23. |
 | How much cost can it absorb? | Modeled return falls below Nifty 500 near 83 bps per side (daily rebalance) and 105 bps (monthly). |
 | Does retuning help? | No. The fixed starting configuration returned +559%; retuning cadences returned +27% to +248%. |
