@@ -1,4 +1,4 @@
-# Developing and Validating a Systematic Equity Momentum Strategy in India
+# Developing and Validating a Systematic Equity Momentum Strategy
 
 **Aryan Choudhari** · MS Financial Engineering, NYU Tandon
 
