@@ -125,7 +125,7 @@ The broader universe exposed a practical problem. Some of the strongest momentum
 
 I used historical price and volume to estimate average daily traded value. A single market-wide turnover ranking would tend to favor large caps, so I grouped stocks by estimated market capitalization and ranked them by turnover within each group. I used turnover deciles to see where a stock stood relative to peers of similar size before it could enter the momentum ranking.
 
-The API did not provide a historical market-cap series. I used current market cap, share price, and free-float information as reference points, then approximated historical changes in share count and free float where the available data allowed. This produced a size proxy for grouping stocks. Using a later share count or free-float snapshot to classify an earlier observation introduces look-ahead bias. Aligning prices for corporate actions does not reconstruct historical shares outstanding or free float.
+The API did not provide a historical market-cap series. I used current market cap, share price, and free-float information as reference points, then approximated historical changes in share count and free float where the available data allowed. This produced a size proxy for grouping stocks.
 
 The firm later grouped clients by risk profile to better match their different tolerances. The screen helped filter out thinly traded candidates while keeping the search open across company sizes. High turnover relative to other small companies still did not guarantee enough traded value for the firm’s order size. I treated the ranking as a way to improve candidate selection, with historical membership and execution capacity still subject to the limits of the data.
 
