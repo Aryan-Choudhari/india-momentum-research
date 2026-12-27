@@ -12,17 +12,20 @@ The independent research culminated in a functioning automated paper-trading sys
 
 ## Results at a glance
 
-### Historical strategy performance
+### Selected strategy on reconstructed NSE data
 
-| Metric | Selected configuration | Nifty 500 |
+| Original engine | Earlier archive | Reconstructed NSE archive |
 |---|---:|---:|
-| CAGR | **39.60%** | 13.45% |
-| Maximum drawdown | **−29.67%** | −38.30% |
-| Calmar ratio | **1.33** | 0.35 |
+| Strategy CAGR | 39.77% | **36.88%** |
+| Nifty 500 price index CAGR | 13.39% | 13.30% |
+| Strategy maximum drawdown | −29.67% | −30.19% |
+| Strategy annualized volatility | 22.33% | 21.18% |
 
-*April 2016–November 2026. Archived historical backtest, subject to retrospective data and configuration selection limitations.*
+*January 10, 2017–November 19, 2026. Same trading rules and calendar endpoints, with 16 additional sessions in the NSE archive. The archived April 2016 start produced 39.60% CAGR. Historical selection bias and same-close stop fills limit interpretation. [See the comparison and execution assumptions](#what-changed-when-i-replaced-the-historical-data).*
 
-### Independent validation using reconstructed NSE data
+### Separate NSE replay for historical universe and execution research
+
+The following table and chart use a separate simulator with participation limits. It earned **26.76% CAGR** through November 19 and **26.43%** through December 1.
 
 | Metric | Momentum strategy replay | Nifty 500 |
 |---|---:|---:|
@@ -34,7 +37,7 @@ The independent research culminated in a functioning automated paper-trading sys
 
 *January 10, 2017–December 1, 2026. Separate historical replay using dated exchange records, reconstructed market capitalization and modeled execution constraints. Excess Sharpe calculated through December 2025.*
 
-![Growth of ₹100 in the dated NSE momentum replay and Nifty 500 price index](figures/dated-replay.png)
+![Growth of ₹100 in the separate 26.43% CAGR NSE replay and Nifty 500 price index](figures/dated-replay.png)
 
 ### Research highlights
 
@@ -83,9 +86,11 @@ The independent research culminated in a functioning automated paper-trading sys
 
 ## Executive summary
 
+Using reconstructed NSE prices and dated market caps, the original strategy engine earned **36.88% CAGR** against **13.30%** for the Nifty 500 price index. Over the same calendar window, January 10, 2017 through November 19, 2026, the earlier archive produced **39.77% CAGR**. The difference was 2.89 percentage points across the two data sources. The original full-window result of **39.60%** starts in April 2016.
+
 I set out to build a long-only Indian equity strategy that could outperform the Nifty 500 after trading costs while keeping losses and turnover manageable. Across two undergraduate internships I delivered a working signal generator that the firm deployed. After the internship I independently developed the strategy I now track through automated paper trading.
 
-The independent strategy’s selected historical run earned **39.60% CAGR** against **13.45%** for the Nifty 500 price index. The hardest stretch lasted **635 trading sessions below a previous peak**. That experience shaped how I evaluated the strategy. How much of the apparent advantage would survive a better reconstruction of the market, and how long might an investor have to wait for a recovery?
+The reconstructed run spent as long as **628 trading sessions below a previous peak**. That made recovery time a separate consideration alongside return and drawdown depth.
 
 An earlier index experiment showed why the first question mattered. Replacing today's constituents with dated membership cut cumulative return from 218.94% to 28.22%. I rebuilt the broader market from exchange records so a company could qualify on a historical date even if it later disappeared.
 
@@ -93,6 +98,7 @@ In a separate replay on those records, the momentum portfolio earned **26.43% CA
 
 ### Key findings
 
+- **Data sensitivity.** In the original engine, the reconstructed archive reduced CAGR by 2.89 percentage points and annualized volatility by 1.14 points. The archives differ by 16 sessions.
 - **Historical eligibility mattered differently across studies.** The dated portfolio bought 23 securities absent from the current roster. Similar aggregate returns can conceal different trades.
 - **Trading costs mattered even at modest account sizes.** Doubling the cost assumption reduced the dated replay’s CAGR from 26.43% to 23.46%.
 - **More frequent tuning did not improve the historical result.** In a retrospective comparison, a fixed starting configuration earned +559% cumulatively and beat all four retuning schedules. Annual retuning had a shallower drawdown.
@@ -100,7 +106,7 @@ In a separate replay on those records, the momentum portfolio earned **26.43% CA
 
 ## How to read the results
 
-The internship figures describe what the early experiments reported, including the constituent-selection problem. The independent comparisons are historical simulations. Their periods, universes, and execution assumptions differ across studies, so I compare figures within each study. Point-in-time turnover and reconstructed membership improve the inputs, but incomplete historical coverage and retrospective market-cap estimates still limit what the backtests can establish. The live deployment described in the handoff section refers to the firm’s internship strategy. The forward paper record refers to my later, independently developed strategy. I annualize CAGR as (ending NAV / starting NAV) raised to the power 252 divided by the number of trading sessions, minus one. This convention can give a slightly higher figure than calendar-year annualization when the sample averages fewer than 252 sessions per year.
+The internship figures describe what the early experiments reported, including the constituent-selection problem. The independent comparisons are historical simulations. Their periods, universes, and execution assumptions differ across studies, so I compare figures within each study. Point-in-time turnover and reconstructed membership improve the inputs, but incomplete historical coverage and retrospective market-cap estimates still limit what the backtests can establish. The live deployment described in the handoff section refers to the firm’s internship strategy. The forward paper record refers to my later, independently developed strategy. I annualize returns using 252 trading sessions per year. The original engine uses the number of intervals between daily observations (sessions minus one). The separate exchange replay counts sessions from a preceding base value. This convention can give a slightly higher figure than calendar-year annualization when the sample averages fewer than 252 sessions per year.
 
 The report describes the research methods and outcomes. The production signal, thresholds and portfolio rules remain private. The [masked backtest](masked_backtest/README.md) demonstrates the workflow with fictional securities and a separate illustrative rule.
 
@@ -329,12 +335,34 @@ The independent system evaluates price momentum across liquid NSE equities and a
 
 The daily workflow produces a proposed portfolio and records simulated execution. This lets me examine whether differences between intended positions and simulated fills accumulate over time.
 
-The archived simulation began with ₹10 lakh and modeled next-session opening fills with 10 bps per side. It covers **April 1, 2016 to November 19, 2026**.
+The archived simulation began with ₹10 lakh. It charged 10 bps per side and modeled ordinary rebalances at the next open, with a separate same-close assumption for stops. It covers **April 1, 2016 to November 19, 2026**.
 
 | Historical comparison | CAGR | Maximum drawdown |
 |---|---:|---:|
 | Selected momentum configuration | 39.60% | −29.67% |
 | Nifty 500 price index | 13.45% | −38.30% |
+
+#### What changed when I replaced the historical data?
+
+I first reproduced the archived **39.60% CAGR** and matched its daily equity curve. The exchange archive starts in January 2016, so I allowed a year of signal history and restarted both portfolios on January 10, 2017. I kept the original trading logic and cost assumptions fixed and adapted the inputs to accept exchange prices, linked security histories and dated market caps.
+
+| Original engine, Jan 10, 2017–Nov 19, 2026 | Earlier archive | Reconstructed NSE archive |
+|---|---:|---:|
+| Trading sessions | 2,426 | 2,442 |
+| Strategy CAGR | 39.77% | **36.88%** |
+| Nifty 500 price index CAGR | 13.39% | 13.30% |
+| Maximum drawdown | −29.67% | −30.19% |
+| Annualized volatility | 22.33% | 21.18% |
+| Longest time underwater | 635 sessions | 628 sessions |
+| Ending value of ₹10 lakh | ₹2.51 crore | ₹2.09 crore |
+
+The reconstructed run earned **2.89 percentage points less per year** and its worst drawdown deepened by **0.53 points**, using unrounded figures. Both archives span the same calendar dates, but the exchange series has 16 additional sessions. Prices, security coverage, adjustments and cap estimates changed together. The difference measures their combined effect, including the trading calendar. It cannot isolate survivorship bias.
+
+The original engine assumes a stop observed at the close can fill at that same close. That assumption can overstate execution quality. Two holdings were flagged as stale or locked at the final session’s open. The ending NAV therefore warrants caution as an estimate of liquidation proceeds.
+
+#### Why the separate replay earned a different return
+
+Through November 19, the separate NSE simulator earned **26.76% CAGR** versus **36.88%** for the original engine on exchange data. The **10.12-point** gap reflects differences across implementations, including how they handle participation limits, trading interruptions and corporate actions. I have not isolated the contribution of each difference. Extending the separate replay through December 1 produced **26.43% CAGR**. That replay tests sensitivity to roster and cap inputs under its own execution assumptions.
 
 A recent working paper by Vijaykumar (2026) compares ten momentum definitions under the same portfolio construction in India and finds substantial variation in returns and downside behavior. That is a useful reason to compare explicit signal definitions under common assumptions. It does not validate the particular configuration I selected. [Working paper](https://doi.org/10.2139/ssrn.7394980)
 
@@ -443,7 +471,7 @@ The pilot’s execution rules changed on November 29. The [paper protocol](paper
 
 ### 19. Conclusion
 
-I delivered a working strategy to the firm and subsequently built an independent system that now generates daily signals and tracks simulated execution. The most useful historical result was that the size-and-liquidity screen still outperformed the benchmark when former listings could qualify. In that replay, the portfolio also had a shallower maximum drawdown than the index, although its annualized volatility was higher.
+I delivered a working strategy to the firm and subsequently built an independent system that now generates daily signals and tracks simulated execution. The original engine earned 36.88% CAGR on reconstructed data. The separate roster replay also outperformed the benchmark when former listings could qualify. In that replay, the portfolio also had a shallower maximum drawdown than the index, although its annualized volatility was higher.
 
 The data audit changed how I will evaluate future ideas. The original cap proxy often classified a company correctly when both sources had data, yet missing observations changed the holdings materially. I now use dated capitalization as the research baseline and measure what happens when gaps are filled. The outstanding question is whether I can shorten difficult recovery periods without giving up too much return after costs.
 
