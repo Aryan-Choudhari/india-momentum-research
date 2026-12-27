@@ -14,37 +14,23 @@ The independent research culminated in a functioning automated paper-trading sys
 
 ### Selected strategy on reconstructed NSE data
 
-| Original engine | Earlier archive | Reconstructed NSE archive |
+**January 10, 2017 to November 19, 2026** · 2,442 trading sessions · historical simulation
+
+| Metric | Momentum strategy | Nifty 500 price index |
 |---|---:|---:|
-| Strategy CAGR | 39.77% | **36.88%** |
-| Nifty 500 price index CAGR | 13.39% | 13.30% |
-| Strategy maximum drawdown | −29.67% | −30.19% |
-| Strategy annualized volatility | 22.33% | 21.18% |
+| Compound annual growth rate | **36.88%** | 13.30% |
+| Maximum drawdown | −30.19% | −38.30% |
+| Annualized volatility | 21.18% | 16.16% |
 
-*January 10, 2017–November 19, 2026. Same trading rules and calendar endpoints, with 16 additional sessions in the NSE archive. The archived April 2016 start produced 39.60% CAGR. Historical selection bias and same-close stop fills limit interpretation. [See the comparison and execution assumptions](#what-changed-when-i-replaced-the-historical-data).*
+![Growth of ₹100 in the selected strategy and Nifty 500 price index on reconstructed NSE data](figures/selected-strategy-nse.png)
 
-### Separate NSE replay for historical universe and execution research
-
-The following table and chart use a separate simulator with participation limits. It earned **26.76% CAGR** through November 19 and **26.43%** through December 1.
-
-| Metric | Momentum strategy replay | Nifty 500 |
-|---|---:|---:|
-| CAGR | **26.43%** | 13.50% |
-| Annualized volatility | 21.45% | 16.16% |
-| Maximum drawdown | **−32.24%** | −38.30% |
-| Excess Sharpe ratio | **0.88** | 0.59 |
-| Calmar ratio | **0.82** | 0.35 |
-
-*January 10, 2017–December 1, 2026. Separate historical replay using dated exchange records, reconstructed market capitalization and modeled execution constraints. Excess Sharpe calculated through December 2025.*
-
-![Growth of ₹100 in the separate 26.43% CAGR NSE replay and Nifty 500 price index](figures/dated-replay.png)
+The strategy earned higher returns and had a shallower worst drawdown than the index, although its daily returns were more volatile. The simulation assumes stops can fill at the closing price that triggered them. Historical selection and this fill assumption can overstate achievable returns. [See how the data source affected the result](#what-changed-when-i-replaced-the-historical-data).
 
 ### Research highlights
 
 | Research dimension | Finding |
 |---|---|
 | Historical universe reconstruction | 5.62 million observations across 2,702 trading sessions |
-| Survivorship-bias sensitivity | A 0.16 percentage-point CAGR difference between current and dated rosters in the controlled size-and-liquidity replay |
 | Historical market-cap reconstruction | 97.62% coverage of eligible stock-dates in the proxy audit |
 | Parameter research | 18,144 configurations evaluated in the return and recovery study |
 | Factor attribution | Four-factor regression with HAC-adjusted statistical inference |
@@ -86,27 +72,23 @@ The following table and chart use a separate simulator with participation limits
 
 ## Executive summary
 
-Using reconstructed NSE prices and dated market caps, the original strategy engine earned **36.88% CAGR** against **13.30%** for the Nifty 500 price index. Over the same calendar window, January 10, 2017 through November 19, 2026, the earlier archive produced **39.77% CAGR**. The difference was 2.89 percentage points across the two data sources. The original full-window result of **39.60%** starts in April 2016.
+My independent momentum strategy earned **36.88% CAGR** in a historical simulation on reconstructed NSE data, compared with **13.30%** for the Nifty 500 price index. The strategy’s maximum drawdown was **30.19%** over the January 2017 to November 2026 evaluation period.
 
 I set out to build a long-only Indian equity strategy that could outperform the Nifty 500 after trading costs while keeping losses and turnover manageable. Across two undergraduate internships I delivered a working signal generator that the firm deployed. After the internship I independently developed the strategy I now track through automated paper trading.
 
 The reconstructed run spent as long as **628 trading sessions below a previous peak**. That made recovery time a separate consideration alongside return and drawdown depth.
 
-An earlier index experiment showed why the first question mattered. Replacing today's constituents with dated membership cut cumulative return from 218.94% to 28.22%. I rebuilt the broader market from exchange records so a company could qualify on a historical date even if it later disappeared.
-
-In a separate replay on those records, the momentum portfolio earned **26.43% CAGR** against **13.50%** for the benchmark. Restricting that replay to the current roster gave 26.27%. The small observed difference was encouraging, though the interval around it was wide. The archive, dates and execution assumptions also changed between the original backtest and this replay. Only the two arms within the replay isolate the roster decision.
+An earlier index experiment motivated the reconstruction. Replacing today's constituents with dated membership cut cumulative return from 218.94% to 28.22%. I rebuilt the broader market from exchange records so a company could qualify on a historical date even if it later disappeared.
 
 ### Key findings
 
 - **Data sensitivity.** In the original engine, the reconstructed archive reduced CAGR by 2.89 percentage points and annualized volatility by 1.14 points. The archives differ by 16 sessions.
-- **Historical eligibility mattered differently across studies.** The dated portfolio bought 23 securities absent from the current roster. Similar aggregate returns can conceal different trades.
-- **Trading costs mattered even at modest account sizes.** Doubling the cost assumption reduced the dated replay’s CAGR from 26.43% to 23.46%.
 - **More frequent tuning did not improve the historical result.** In a retrospective comparison, a fixed starting configuration earned +559% cumulatively and beat all four retuning schedules. Annual retuning had a shallower drawdown.
 - **The forward record is still young.** It already allows daily reconciliation of simulated fills, holdings and cash. Longer observation is needed to assess performance across market conditions.
 
 ## How to read the results
 
-The internship figures describe what the early experiments reported, including the constituent-selection problem. The independent comparisons are historical simulations. Their periods, universes, and execution assumptions differ across studies, so I compare figures within each study. Point-in-time turnover and reconstructed membership improve the inputs, but incomplete historical coverage and retrospective market-cap estimates still limit what the backtests can establish. The live deployment described in the handoff section refers to the firm’s internship strategy. The forward paper record refers to my later, independently developed strategy. I annualize returns using 252 trading sessions per year. The original engine uses the number of intervals between daily observations (sessions minus one). The separate exchange replay counts sessions from a preceding base value. This convention can give a slightly higher figure than calendar-year annualization when the sample averages fewer than 252 sessions per year.
+The internship figures describe what the early experiments reported, including the constituent-selection problem. The independent comparisons are historical simulations. Their periods, universes, and execution assumptions differ across studies, so I compare figures within each study. Point-in-time turnover and reconstructed membership improve the inputs, but incomplete historical coverage and retrospective market-cap estimates still limit what the backtests can establish. The live deployment described in the handoff section refers to the firm’s internship strategy. The forward paper record refers to my later, independently developed strategy. I annualize returns using 252 trading sessions per year. The original engine uses the number of intervals between daily observations (sessions minus one). This convention can give a slightly higher figure than calendar-year annualization when the sample averages fewer than 252 sessions per year.
 
 The report describes the research methods and outcomes. The production signal, thresholds and portfolio rules remain private. The [masked backtest](masked_backtest/README.md) demonstrates the workflow with fictional securities and a separate illustrative rule.
 
@@ -335,7 +317,7 @@ The independent system evaluates price momentum across liquid NSE equities and a
 
 The daily workflow produces a proposed portfolio and records simulated execution. This lets me examine whether differences between intended positions and simulated fills accumulate over time.
 
-The archived simulation began with ₹10 lakh. It charged 10 bps per side and modeled ordinary rebalances at the next open, with a separate same-close assumption for stops. It covers **April 1, 2016 to November 19, 2026**.
+The earlier archive provides a reference for the data comparison below. The archived simulation began with ₹10 lakh. It charged 10 bps per side and modeled ordinary rebalances at the next open, with a separate same-close assumption for stops. It covers **April 1, 2016 to November 19, 2026**.
 
 | Historical comparison | CAGR | Maximum drawdown |
 |---|---:|---:|
@@ -360,10 +342,6 @@ The reconstructed run earned **2.89 percentage points less per year** and its wo
 
 The original engine assumes a stop observed at the close can fill at that same close. That assumption can overstate execution quality. Two holdings were flagged as stale or locked at the final session’s open. The ending NAV therefore warrants caution as an estimate of liquidation proceeds.
 
-#### Why the separate replay earned a different return
-
-Through November 19, the separate NSE simulator earned **26.76% CAGR** versus **36.88%** for the original engine on exchange data. The **10.12-point** gap reflects differences across implementations, including how they handle participation limits, trading interruptions and corporate actions. I have not isolated the contribution of each difference. Extending the separate replay through December 1 produced **26.43% CAGR**. That replay tests sensitivity to roster and cap inputs under its own execution assumptions.
-
 A recent working paper by Vijaykumar (2026) compares ten momentum definitions under the same portfolio construction in India and finds substantial variation in returns and downside behavior. That is a useful reason to compare explicit signal definitions under common assumptions. It does not validate the particular configuration I selected. [Working paper](https://doi.org/10.2139/ssrn.7394980)
 
 I selected the configuration after reviewing historical variants, so these results are subject to selection bias. The underlying archive has incomplete coverage of former listings, and the historical size screen uses a retrospective market-cap proxy. The archived backtest and the paper simulator also use different fill conventions. The backtest provides context for the configuration I chose. The forward record measures the implementation as new sessions arrive.
@@ -372,7 +350,7 @@ I selected the configuration after reviewing historical variants, so these resul
 
 ### 17. Historical universe reconstruction and survivorship bias
 
-The original backtest left two questions open. Would the strategy still perform when former listings could qualify? Would replacing retrospective share estimates change which companies entered the portfolio? I held the strategy design fixed within each comparison and changed one data input at a time.
+The backtest in Section 16 requires a record of what traded each day and the information available about each issuer at the time. I audited each input separately.
 
 #### Building a point-in-time universe from NSE trading records
 
@@ -393,29 +371,9 @@ For historical market cap, I used the NSE’s same-session published value where
 
 I also compared estimated market caps with archived NSE cap snapshots on matching securities. That checks agreement where both values exist. The coverage audit shows how much is missing and is especially important at the start of the sample. A bhavcopy can omit a listed security on a day it did not trade, and the last observed close cannot establish the proceeds of an exit after suspension or delisting. Dabi and Dabi (2026) describe an ingestion workflow using both NSE bhavcopy formats and show how those files can support research on liquidity-ranked universes. [Working paper](https://doi.org/10.2139/ssrn.6850938)
 
-#### Testing the strategy on the exchange archive
+#### Security continuity
 
-The earlier index study showed how severely a current-constituent shortcut could distort an index backtest. I ran a separate test to see how much that problem mattered for the broader NSE strategy. Both runs used the same exchange price history, multifactor signal, portfolio rules, and execution assumptions. One restricted candidates to the current roster throughout. The other drew candidates from the securities observed trading at each historical signal date. The liquidity cutoff, breadth measure, and ranks were recalculated within each eligible universe.
-
-| Method | Matched NSE replay |
-|---|---|
-| Evaluation window | Jan 10, 2017–Dec 1, 2026, 2,449 sessions after signal warm-up |
-| Universe | Traded NSE mainboard equities, with the current roster restriction applied to one arm |
-| Portfolio | Same long-only multifactor portfolio construction in both arms |
-| Execution | ₹10 lakh starting capital, next-session opening prices, 10 bps per side, and an order-size cap tied to lagged traded value |
-| Benchmark | NSE Nifty 500 price index. Equity prices reflect confirmed splits and bonuses. The portfolio receives no dividend cash credit. |
-
-| Screen | Current roster CAGR | Dated roster CAGR | Current roster max drawdown | Dated roster max drawdown | Dated roster excess Sharpe |
-|---|---:|---:|---:|---:|---:|
-| Size ceiling and within-size liquidity screen | 26.27% | **26.43%** | −32.60% | **−32.24%** | 0.88 |
-| Same liquidity percentile with no size ceiling | 26.79% | 22.32% | −42.38% | −41.90% | 0.70 |
-| Nifty 500 price index | 13.50% | 13.50% | −38.30% | −38.30% | 0.59 |
-
-For the size-and-liquidity screen, the **+0.16 percentage-point** CAGR difference had a paired 95% interval of **[−5.28, +5.52] points** using 20-session blocks. For the uncapped screen, the gap was **−4.46 points**, with an interval of **[−10.79, +1.22] points**. The two comparisons show how the effect of changing the roster can depend on the screen. Doubling modeled costs to 20 bps per side brought the size-and-liquidity runs to **23.47%** and **23.46%** CAGR, respectively. The dated version traded **20.55× NAV annually** on a gross basis at the original cost assumption, so even small changes in execution cost mattered.
-
-The first replay exposed a problem of its own. After some splits, the exchange switched ISINs and the simulator carried the old holdings at stale prices even though the companies were still trading. I checked the transitions against exchange records, linked continuing securities, and accounted for verified share entitlements in selected mergers. A separate stress check marked positions at zero while they had gone at least 20 sessions without a trade. That left the dated size-and-liquidity CAGR at **26.43%** and deepened its maximum drawdown to **−33.02%**. This tests sensitivity to stale marks. Actual recovery after an unresolved suspension or delisting can still differ.
-
-The observed roster effect varied across screens. Both arms used the same dated cap data, so I ran a separate audit to isolate the effect of the earlier cap proxy.
+A change in security identifier after a split can make a continuing holding look like a security that stopped trading. I checked transitions against exchange records and linked histories where the evidence supported continuity. Suspensions, delistings and complex corporate actions can still affect valuations.
 
 #### Auditing the earlier market-cap proxy
 
@@ -423,16 +381,7 @@ I reconstructed the old proxy from the archived adjusted close and the retrospec
 
 The two sources gave the same cap-screen decision on **99.21%** of matched stock-dates. Agreement fell to **92.33%** within 25% of the cutoff, where errors are more likely to change eligibility. Among observations in that band that passed under dated caps, the old proxy excluded **10.79%**. I also checked the subset where the exchange published capitalization directly. Agreement near the cutoff was **95.59%** in that subset, which begins in February 2024.
 
-I then replayed the strategy on the same dated trading universe from **Jan 10, 2017 to Nov 19, 2026**, holding prices, signal rules, rebalancing, fill conventions, and costs fixed. The first pair used each source's original coverage. The second recomputed eligibility and liquidity using only the stock-dates covered by both sources.
-
-| Cap coverage | Old proxy CAGR | Dated cap CAGR | Old proxy max drawdown | Dated cap max drawdown | Median held-name overlap |
-|---|---:|---:|---:|---:|---:|
-| Original coverage per source | 22.49% | 26.76% | −39.37% | −32.24% | 50.00% |
-| Stock-dates covered by both | 21.59% | 25.36% | −39.37% | −36.30% | 71.43% |
-
-Held-name overlap is the intersection divided by the union on days when either run held stocks. The Nifty 500 price index returned **13.37% annualized** on the same window. The old proxy trailed dated caps by **4.26 points** with original coverage and **3.77 points** with common coverage. The paired 95% intervals using 20-session blocks were **[−13.11, +3.83]** and **[−10.30, +2.19]** points, respectively. Both include zero.
-
-The old proxy was a reasonable first approximation for many covered names. I chose dated caps for future historical experiments because they cover more of the trading universe, avoid backcasting later share counts, and lead to materially different portfolio choices. The earlier **39.60%** backtest in Section 16 used different data, dates, and execution assumptions, so the difference from that archived result cannot be assigned to the cap proxy alone.
+I chose dated estimates for the historical reconstruction because they cover more securities and avoid applying later share counts to earlier decisions. Agreement on the matched sample alone cannot measure the effect of missing companies.
 
 #### Testing a fallback for gaps in dated market caps
 
@@ -440,16 +389,7 @@ The cap audit raised a narrower question. If no cap was available on a signal da
 
 The 63-session fallback raised coverage from **97.63% to 98.25%** among stock-dates with enough trading history for the liquidity screen, recovering **27,044** observations. Coverage in 2018 rose from **93.09% to 96.29%**. Extending the window to 126 sessions raised overall coverage only to **98.28%**. I withheld blocks of known caps to test how the fallback behaved with only earlier observations. On the recovered caps originally published by NSE, the fallback reproduced the size-screen decision **99.997%** of the time in that test. In actual gaps, I could check **50** filled observations against separate dated exchange snapshots. **49** agreed on eligibility. This smaller check matters because deliberately hidden caps often come from periods with an unchanged share count.
 
-I ran the same dated-universe backtest from **Jan 10, 2017 to Dec 1, 2026**, varying only whether the fallback could supply a missing cap. I also tested whether withholding fallback estimates near the cutoff improved the result.
-
-| Cap input | CAGR | Maximum drawdown | Excess Sharpe |
-|---|---:|---:|---:|
-| Dated baseline | **26.43%** | **−32.24%** | **0.88** |
-| 21-session fallback | 25.31% | −34.95% | 0.83 |
-| 63-session fallback | 23.57% | −37.98% | 0.76 |
-| 63-session fallback with a buffer around the cutoff | 23.74% | −37.98% | 0.77 |
-
-The **−2.86 percentage-point** CAGR difference for the 63-session fallback had a paired 95% interval of **[−6.48, +0.57] points**. The test shows why I treat more complete coverage and stronger strategy performance as separate claims. The fallback can recover plausible caps, but even a few additional names can move the liquidity cutoff and change which stocks enter a concentrated portfolio. I use the dated baseline for headline results and retain the hybrid as a sensitivity check for missing data.
+I kept the fallback as a sensitivity check. The small number of independently verified gaps limits how confidently I can apply it to extended suspensions or changes in share capital.
 
 ### 18. Automated execution simulation and forward validation
 
@@ -471,13 +411,13 @@ The pilot’s execution rules changed on November 29. The [paper protocol](paper
 
 ### 19. Conclusion
 
-I delivered a working strategy to the firm and subsequently built an independent system that now generates daily signals and tracks simulated execution. The original engine earned 36.88% CAGR on reconstructed data. The separate roster replay also outperformed the benchmark when former listings could qualify. In that replay, the portfolio also had a shallower maximum drawdown than the index, although its annualized volatility was higher.
+I delivered a working strategy to the firm and subsequently built an independent system that generates daily signals and tracks simulated execution. On reconstructed exchange data, the independent strategy earned **36.88% CAGR** against **13.30%** for the Nifty 500 price index. It spent up to 628 trading sessions below a previous peak. The forward record will help me evaluate how execution and risk evolve beyond the historical sample.
 
-The data audit changed how I will evaluate future ideas. The original cap proxy often classified a company correctly when both sources had data, yet missing observations changed the holdings materially. I now use dated capitalization as the research baseline and measure what happens when gaps are filled. The outstanding question is whether I can shorten difficult recovery periods without giving up too much return after costs.
+The data audit changed how I will evaluate future ideas. The original cap proxy often classified a company correctly when both sources had data, yet it left substantial gaps in the historical candidate pool. I now use dated capitalization as the research baseline and measure what happens when gaps are filled. The outstanding question is whether I can shorten difficult recovery periods without giving up too much return after costs.
 
 ### 20. Research extensions and remaining limitations
 
-I will extend the exchange archive and investigate gaps in early filings and former listings. The roster replay, cap audit, and fallback test in Section 17 establish the data baseline for the next experiments. I plan to use exchange-based trading records and dated caps, report coverage by period and size group, and use the bounded fallback to check how remaining cap gaps affect the results. I’ll investigate unresolved corporate actions when they affect eligibility or holdings.
+I will extend the exchange archive and investigate gaps in early filings and former listings. The archive reconstruction, cap audit and fallback test in Section 17 establish the data baseline for the next experiments. I plan to use exchange-based trading records and dated caps, report coverage by period and size group, and use the bounded fallback to check how remaining cap gaps affect the results. I’ll investigate unresolved corporate actions when they affect eligibility or holdings.
 
 I want to test whether market regime detection can help decide when to keep momentum exposure, reduce it, or wait. I plan to start with observable inputs such as market breadth and volatility, compare them with a fixed momentum baseline, and test changes on later periods in chronological order. I’ll track how often the regime changes, how much the switches cost, and whether they improve drawdown and time underwater.
 
